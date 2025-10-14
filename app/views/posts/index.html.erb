@@ -1,0 +1,33 @@
+<h1>All Posts</h1>
+
+<% if @posts.any? %>
+  <div class="posts">
+    <% @posts.each do |post| %>
+      <div class="post">
+        <h3><%= post.title %></h3>
+        <p><strong>Author:</strong>
+          <%= post.author %></p>
+        <p><%= truncate(post.content, length: 100) %></p>
+        <small>Created:
+          <%= post.created_at&.strftime("%B %d, %Y %H:%M") %></small>
+        <br>
+        <%= link_to "Edit", edit_post_path(post), class: "edit-link" %>
+        |
+        <%= link_to "Delete",
+        post_path(post),
+        data: {
+          turbo_method: :delete,
+          turbo_confirm: "Are you sure?",
+        },
+        class: "delete-link" %>
+        <hr>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p>No posts yet.
+    <a href="<%= new_post_path %>">Create the first one!</a></p>
+<% end %>
+
+<%= link_to "New Post", new_post_path %>
+
